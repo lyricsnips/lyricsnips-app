@@ -17,6 +17,17 @@ I built LyricSnips to solve the common problem of finding and sharing meaningful
 - Developers and designers interested in modern web applications
 - Anyone who appreciates the intersection of music and technology
 
+## Features
+
+- 🔍 **Song Search**: Search for songs using YouTube integration
+- 📝 **Lyrics Display**: View and interact with song lyrics
+- 🎨 **Visual Snippets**: Create beautiful lyric snippets for sharing
+- 🤖 **AI Chat**: Interactive chat powered by Google's Generative AI
+- 📈 **Trending**: Discover popular and trending songs
+- 👥 **User Authentication**: Secure user accounts with NextAuth.js
+- 📱 **Responsive Design**: Works seamlessly across all devices
+- 🎯 **Share Functionality**: Share your favorite lyrics with unique URLs
+
 ## Deployment Link
 
 **Live Application**: https://lyricsnips-app.vercel.app/
@@ -156,15 +167,4 @@ The application uses a PostgreSQL database with the following main entities:
 - **Share**: Stores shared lyric snippets with metadata
 
 For the complete ERD, visit: [https://dbdiagram.io/d/lyricsnips-ERD-68377fb0c07db17e779bc73c](https://dbdiagram.io/d/lyricsnips-ERD-68377fb0c07db17e779bc73c)
-
-## Features
-
-- 🔍 **Song Search**: Search for songs using YouTube integration
-- 📝 **Lyrics Display**: View and interact with song lyrics
-- 🎨 **Visual Snippets**: Create beautiful lyric snippets for sharing
-- 🤖 **AI Chat**: Interactive chat powered by Google's Generative AI
-- 📈 **Trending**: Discover popular and trending songs
-- 👥 **User Authentication**: Secure user accounts with NextAuth.js
-- 📱 **Responsive Design**: Works seamlessly across all devices
-- 🎯 **Share Functionality**: Share your favorite lyrics with unique URLs
 
