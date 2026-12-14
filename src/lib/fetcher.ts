@@ -5,6 +5,16 @@ export interface FetcherOptions {
   responseType?: "json" | "blob";
 }
 
+export class FetchError extends Error {
+  constructor(
+    message: string,
+    public status: number,
+  ) {
+    super(message);
+    this.name = "FetchError";
+  }
+}
+
 export async function fetcher<T>(
   url: RequestInfo,
   options: FetcherOptions = {},
@@ -33,7 +43,7 @@ export async function fetcher<T>(
     } catch (e) {
       console.error("Error parsing error response:", e);
     }
-    throw new Error(errorMsg);
+    throw new FetchError(errorMsg, res.status);
   }
 
   if (responseType === "blob") {

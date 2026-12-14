@@ -81,6 +81,7 @@ export default function SongPage({
   const { videoId } = React.use(params);
   const [songInfo, setSongInfo] = useState<SongInfo>({} as SongInfo);
   const [lyrics, setLyrics] = useState<Lyric[] | null>(null);
+  const [lyricsUnavailable, setLyricsUnavailable] = useState(false);
   const [currentLyric, setCurrentLyric] = useState<Lyric | null>(null);
   const [playerStatus, setPlayerStatus] = useState<number | undefined>(
     undefined,
@@ -142,8 +143,10 @@ export default function SongPage({
       if (res?.data?.lyrics) {
         const allLyrics = res.data.lyrics;
         setLyrics(allLyrics);
+        setLyricsUnavailable(false);
       } else {
         setLyrics([]);
+        setLyricsUnavailable(!res?.notFound);
       }
 
       if (playerDiv) {
@@ -454,6 +457,7 @@ export default function SongPage({
             {
               <LyricsList
                 lyrics={lyrics}
+                lyricsUnavailable={lyricsUnavailable}
                 currentLyric={currentLyric}
                 onUserScroll={handleUserScroll}
                 playerInstanceRef={playerInstanceRef}
