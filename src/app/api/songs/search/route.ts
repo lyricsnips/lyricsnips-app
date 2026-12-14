@@ -30,6 +30,13 @@ export async function GET(request: NextRequest) {
 
     const data = await response.json();
 
+    // Guard against error-shaped bodies sent with HTTP 200
+    if (!Array.isArray(data)) {
+      throw new Error(
+        `Unexpected search payload: ${JSON.stringify(data).slice(0, 200)}`,
+      );
+    }
+
     return NextResponse.json({ data: data });
   } catch (error) {
     console.error("Error in songs search proxy:", error);

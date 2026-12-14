@@ -15,7 +15,7 @@ export async function GET(request: NextRequest) {
     }
 
     const response = await fetch(
-      `${YT_MUSIC_API_URL}/lyrics?videoId=${video_id}`,
+      `${YT_MUSIC_API_URL}/lyrics?videoId=${encodeURIComponent(video_id)}`,
       {
         method: "GET",
         headers: {
@@ -24,11 +24,27 @@ export async function GET(request: NextRequest) {
       },
     );
 
+    // The service answers 404 when a song has no timestamped lyrics
+    if (response.status === 404) {
+      return NextResponse.json(
+        { error: "No lyrics available for this song" },
+        { status: 404 },
+      );
+    }
+
     if (!response.ok) {
       throw new Error(`External API responded with status: ${response.status}`);
     }
 
     const data = await response.json();
+
+    // Older service builds sent errors as HTTP 200 with an error-shaped body;
+    // never pass those through as lyrics.
+    if (!Array.isArray(data?.lyrics)) {
+      throw new Error(
+        `Unexpected lyrics payload: ${JSON.stringify(data).slice(0, 200)}`,
+      );
+    }
 
     return NextResponse.json({ data: data });
   } catch (error) {

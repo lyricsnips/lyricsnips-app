@@ -45,6 +45,13 @@ const nextConfig: NextConfig = {
         pathname: "/**",
       },
       {
+        // YouTube Music search result thumbnails
+        protocol: "https",
+        hostname: "yt3.googleusercontent.com",
+        port: "",
+        pathname: "/**",
+      },
+      {
         protocol: "https",
         hostname: "img.youtube.com",
         port: "",
