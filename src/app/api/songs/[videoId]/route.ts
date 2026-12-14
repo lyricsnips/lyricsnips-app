@@ -1,10 +1,8 @@
 import { NextRequest, NextResponse } from "next/server";
 
-const YT_MUSIC_API_URL = process.env.YT_MUSIC_API_URL;
-
 export async function GET(
   request: NextRequest,
-  { params }: { params: { videoId: string } },
+  { params }: { params: Promise<{ videoId: string }> },
 ) {
   try {
     const parameters = await params;
@@ -18,7 +16,7 @@ export async function GET(
     }
 
     const response = await fetch(
-      `https://serpapi.com/search.json\?engine\=youtube_video\&v\=${videoId}\&api_key\=${process.env.SERP_API_KEY}`,
+      `https://serpapi.com/search.json?engine=youtube_video&v=${encodeURIComponent(videoId)}&api_key=${process.env.SERP_API_KEY}`,
       {
         method: "GET",
       },

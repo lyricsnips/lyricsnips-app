@@ -1,22 +1,19 @@
 import { fetcher } from "@/lib/fetcher";
 import { prisma } from "@/lib/prisma";
-import { ApiResponse, LyricData, Lyric } from "../../types/SongTypes/Song";
-
-interface SongInfo {
-  videoId: string;
-  title: string;
-  author: string;
-  thumbnails: Array<{ url: string }>;
-  duration?: string;
-  isExplicit?: boolean;
-  timesShared?: number;
-}
+import {
+  ApiResponse,
+  LyricData,
+  Lyric,
+  SongInfo,
+} from "../../types/SongTypes/Song";
 
 interface AskGeminiTypes {
   query: string;
   context: Lyric[] | null;
   songInfo: SongInfo;
-  selectedLyrics: Lyric[] | null;
+  // Selected lines are Lyric objects at runtime (see LyricsList), but the
+  // context is typed as LyricData[]; only `text` is read server-side.
+  selectedLyrics: Array<Lyric | LyricData> | null;
 }
 
 interface ErrorResponse {
@@ -104,13 +101,15 @@ export async function getSharedLyrics(videoId: string) {
 
 export async function askGemini(body: AskGeminiTypes) {
   try {
-    const res = await fetcher<
-      ApiResponse<{ answer: string; success: boolean }>
-    >("/api/askgemini", {
-      method: "POST",
-      body: body,
-    });
-    return { data: res.data, error: null };
+    // The route responds with { answer, success } directly (not wrapped in `data`)
+    const res = await fetcher<{ answer: string; success: boolean }>(
+      "/api/askgemini",
+      {
+        method: "POST",
+        body: body,
+      },
+    );
+    return { data: res, error: null };
   } catch (e: unknown) {
     const error = e as ErrorResponse;
     return { data: null, error: error.message || "Unknown error" };

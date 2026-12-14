@@ -36,8 +36,10 @@ export default function AskChatBot({
 
     try {
       const res = await askGemini(body);
-      if (res.data) {
+      if (res.data?.answer) {
         setAnswer(res.data.answer);
+      } else {
+        setAnswer("Sorry, I couldn't process your question. Please try again.");
       }
     } catch {
       setAnswer("Sorry, I couldn't process your question. Please try again.");

@@ -31,7 +31,7 @@ export default function LyricsList({
 
   useEffect(() => {
     setSelectedLyrics([]);
-  }, []);
+  }, [setSelectedLyrics]);
 
   // Auto-dismiss alert after 3 seconds
   useEffect(() => {
