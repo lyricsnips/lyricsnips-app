@@ -487,19 +487,14 @@ export default function SongPage({
             <button
               type="button"
               className={`${defaultButtonStyle}`}
-              // Disabling for now due to Gemini usage restrictions
-              // onClick={handleAskClick}
+              onClick={handleAskClick}
             >
               <Sparkle
                 size="20"
-                // className={session ? "white" : "text-gray-500"}
-                className={"text-gray-500"}
+                className={session ? "white" : "text-gray-500"}
               />
-              <span
-                // className={session ? "white" : "text-gray-500 "}
-                className={"text-gray-500 "}
-              >
-                Ask (Disabled)
+              <span className={session ? "white" : "text-gray-500 "}>
+                Ask
               </span>
             </button>
           </div>

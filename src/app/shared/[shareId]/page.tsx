@@ -54,7 +54,7 @@ export default async function SharedLyricsPage({
 
   const url = `/song/${sharedLyrics?.data?.videoId}?title=${sharedLyrics?.data?.title}&author=${sharedLyrics?.data?.author}&videoId=${sharedLyrics?.data?.videoId}`;
 
-  const username = sharedLyrics.user?.username || "Anonymous";
+  const username = sharedLyrics.data?.user?.username || "Anonymous";
 
   if (!sharedLyrics.data) {
     return (

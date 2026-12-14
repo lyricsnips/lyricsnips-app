@@ -58,10 +58,7 @@ const nextConfig: NextConfig = {
       },
     ],
   },
-  // Add this for development
-  experimental: {
-    serverComponentsExternalPackages: ["youtube-player"],
-  },
+  serverExternalPackages: ["youtube-player"],
 };
 
 export default nextConfig;

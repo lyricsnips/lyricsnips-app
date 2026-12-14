@@ -19,7 +19,8 @@ interface ErrorResponse {
 
 export async function getShares() {
   try {
-    const res = await fetcher<ApiResponse<ShareData[]>>(`api/shares`, {
+    // /api/shares responds with the array itself (not wrapped in `data`)
+    const res = await fetcher<ShareData[]>(`api/shares`, {
       method: "GET",
     });
     return { data: res, error: null };
