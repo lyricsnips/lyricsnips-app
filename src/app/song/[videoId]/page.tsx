@@ -96,6 +96,9 @@ export default function SongPage({
   const [isSelecting, setIsSelecting] = useState(false);
   const [isAsking, setAsking] = useState(false);
   const [isLoading, setIsLoading] = useState(true);
+  // Song details load separately from lyrics; keep the title skeleton up
+  // until they arrive instead of flashing placeholder text.
+  const [songInfoLoaded, setSongInfoLoaded] = useState(false);
   const [playerError, setPlayerError] = useState<string | null>(null);
   const [showCopyrightAlert, setShowCopyrightAlert] = useState(false);
 
@@ -105,29 +108,23 @@ export default function SongPage({
   // Effect 1: Fetch lyrics and set up YouTube player when videoId changes
   useEffect(() => {
     setIsLoading(true);
+    setSongInfoLoaded(false);
     setPlayerError(null); // Clear any previous errors
     setShowCopyrightAlert(false); // Reset copyright alert
 
     // Get song information
     const getSongInfo = async () => {
       const songInfo = await getSong(videoId);
+      if (!isMounted) return;
 
-      if (!songInfo?.data) {
-        setSongInfo({
-          title: "Unknown",
-          channel: { name: "Unknown" },
-          videoId,
-        });
-        return;
-      }
-
-      const relevantSongInfo = {
-        title: songInfo.data.title,
-        channel: { name: songInfo.data.channel.name },
+      // Leave the fields empty rather than inventing "Unknown": the header
+      // hides empty lines, and shares never get saved with fake metadata.
+      setSongInfo({
+        title: songInfo?.data?.title ?? "",
+        channel: { name: songInfo?.data?.channel?.name ?? "" },
         videoId,
-      };
-
-      setSongInfo(relevantSongInfo);
+      });
+      setSongInfoLoaded(true);
     };
 
     let isMounted = true;
@@ -324,20 +321,24 @@ export default function SongPage({
           {/* Foreground content - positioned relatively */}
           <div className="relative z-10 flex flex-col justify-center items-center gap-3">
             <div className="w-full text-nowrap">
-              {isLoading ? (
+              {isLoading || !songInfoLoaded ? (
                 <TitleSkeleton />
               ) : (
                 <>
-                  <h2
-                    className={`text-center ${gothic.className} text-2xl text-white`}
-                  >
-                    {songInfo?.title ?? "Unknown"}
-                  </h2>
-                  <h3
-                    className={`text-center ${gothic.className} text-1xl text-gray-300`}
-                  >
-                    {songInfo?.channel?.name ?? "Unknown"}
-                  </h3>
+                  {songInfo?.title && (
+                    <h2
+                      className={`text-center ${gothic.className} text-2xl text-white`}
+                    >
+                      {songInfo.title}
+                    </h2>
+                  )}
+                  {songInfo?.channel?.name && (
+                    <h3
+                      className={`text-center ${gothic.className} text-1xl text-gray-300`}
+                    >
+                      {songInfo.channel.name}
+                    </h3>
+                  )}
                 </>
               )}
             </div>
