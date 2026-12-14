@@ -50,8 +50,8 @@ export async function GET(request: NextRequest) {
   } catch (error) {
     console.error("Error in songs lyrics proxy:", error);
     return NextResponse.json(
-      { error: "Failed to fetch lyrics" },
-      { status: 500 },
+      { error: "Lyrics service unavailable" },
+      { status: 502 },
     );
   }
 }

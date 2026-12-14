@@ -1,4 +1,4 @@
-import { fetcher } from "@/lib/fetcher";
+import { fetcher, FetchError } from "@/lib/fetcher";
 import {
   SongData,
   ApiResponse,
@@ -35,10 +35,15 @@ export async function getLyrics(videoId: string) {
       },
     );
 
-    return { data: res.data, error: null };
+    return { data: res.data, error: null, notFound: false };
   } catch (e: unknown) {
     const error = e as ErrorResponse;
-    return { data: null, error: error.message || "Unknown error" };
+    return {
+      data: null,
+      error: error.message || "Unknown error",
+      // 404 = this song has no synced lyrics; anything else = service failure
+      notFound: e instanceof FetchError && e.status === 404,
+    };
   }
 }
 
