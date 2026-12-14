@@ -21,7 +21,7 @@ export default function ResultsList() {
           duration: song.duration || "",
           isExplicit: song.isExplicit || false,
           timesShared: song.timesShared || 0,
-          lyrics: undefined,
+          lyrics: song.lyrics,
         };
 
         return (

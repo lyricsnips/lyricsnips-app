@@ -11,6 +11,8 @@ import type YouTubePlayer from "youtube-player";
 
 interface LyricsListProps {
   lyrics: Lyric[] | null;
+  // True when the lyrics service failed (vs. the song having no synced lyrics)
+  lyricsUnavailable?: boolean;
   currentLyric: Lyric | null;
   onUserScroll?: () => void;
   playerInstanceRef: React.RefObject<ReturnType<typeof YouTubePlayer> | null>;
@@ -19,6 +21,7 @@ interface LyricsListProps {
 
 export default function LyricsList({
   lyrics,
+  lyricsUnavailable = false,
   currentLyric,
   onUserScroll,
   playerInstanceRef,
@@ -99,6 +102,22 @@ export default function LyricsList({
             <div className="h-4 bg-gray-600/30 rounded animate-pulse w-3/4"></div>
           </div>
         ))}
+      </div>
+    );
+  }
+
+  if (lyrics.length === 0 && lyricsUnavailable) {
+    return (
+      <div className="flex flex-col items-center text-center py-8">
+        <p className="text-gray-300 mb-4">
+          Lyrics couldn&apos;t be loaded right now. Please try again in a bit.
+        </p>
+        <button
+          onClick={() => window.location.reload()}
+          className={`px-4 py-2 rounded-md hover:bg-blue-700 focus:outline-none ${defaultButtonStyle}`}
+        >
+          Try again
+        </button>
       </div>
     );
   }
